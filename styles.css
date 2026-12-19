@@ -1353,6 +1353,9 @@ footer p:nth-of-type(2) { text-align: right; }
   h2 { font-size: 46px; }
 
   .feature-grid { grid-template-columns: 1fr; }
+  .feature-card { text-align: center; }
+  .feature-card .feature-icon { margin-inline: auto; }
+  .feature-card p { margin-right: auto; margin-left: auto; }
   .feature-card:last-child {
     grid-column: auto;
     justify-self: stretch;
