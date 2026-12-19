@@ -837,6 +837,8 @@ h1 em, h2 em {
   padding: 130px 0;
 }
 
+.features { padding-bottom: 56px; }
+
 .section-heading {
   display: flex;
   align-items: flex-end;
@@ -855,13 +857,14 @@ h1 em, h2 em {
 }
 
 .disclaimer {
-  margin-top: 18px;
-  padding: 16px 20px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  max-width: 900px;
+  margin: 56px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   color: var(--muted);
-  background: rgba(255, 255, 255, .02);
-  font-size: 12px;
+  background: transparent;
+  font-size: 10px;
   line-height: 1.6;
   text-align: center;
 }
@@ -1322,6 +1325,9 @@ footer p:nth-of-type(2) { text-align: right; }
     width: calc(100% - 32px);
     padding: 82px 0;
   }
+
+  .features { padding-bottom: 40px; }
+  .disclaimer { margin-top: 40px; }
 
   .section-heading {
     display: block;
