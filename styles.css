@@ -395,11 +395,31 @@ h1 em, h2 em {
 }
 
 .brand-showcase.is-playing .brand-poster { opacity: 0; pointer-events: none; }
-.brand-showcase.is-playing .brand-video { opacity: 1; pointer-events: auto; }
+.brand-showcase.is-playing .brand-video { opacity: 1; pointer-events: none; }
+
+.video-fullscreen-trigger {
+  display: none;
+}
+
+.brand-showcase.is-playing .video-fullscreen-trigger {
+  position: absolute;
+  z-index: 4;
+  inset: 24px;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.video-fullscreen-trigger:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -4px;
+}
 
 .video-controls {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   right: 18px;
   bottom: 18px;
   display: none;

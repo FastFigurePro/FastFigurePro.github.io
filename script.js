@@ -16,10 +16,11 @@ navLinks?.querySelectorAll("a").forEach((link) => {
 const brandShowcase = document.querySelector("#brand-showcase");
 const brandPoster = document.querySelector("#brand-poster");
 const brandVideo = document.querySelector("#brand-video");
+const fullscreenTrigger = document.querySelector("#video-fullscreen-trigger");
 const videoPrompt = document.querySelector("#video-prompt");
 const soundToggle = document.querySelector("#video-sound-toggle");
 
-if (brandShowcase && brandPoster && brandVideo && videoPrompt && soundToggle) {
+if (brandShowcase && brandPoster && brandVideo && fullscreenTrigger && videoPrompt && soundToggle) {
   const showPlaybackError = (error) => {
     brandShowcase.classList.remove("is-playing");
     brandShowcase.classList.add("needs-user-gesture");
@@ -41,15 +42,38 @@ if (brandShowcase && brandPoster && brandVideo && videoPrompt && soundToggle) {
     brandVideo.play().catch(showPlaybackError);
   };
 
-  const togglePlayback = () => {
-    if (brandVideo.paused) {
-      brandVideo.play().catch(showPlaybackError);
-    } else {
-      brandVideo.pause();
+  const enterVideoFullscreen = () => {
+    if (document.fullscreenElement === brandVideo || brandVideo.webkitDisplayingFullscreen) return;
+
+    if (typeof brandVideo.requestFullscreen === "function") {
+      brandVideo.requestFullscreen().catch((error) => {
+        console.error("Unable to open the FastFigure Pro demo in fullscreen.", error);
+      });
+      return;
+    }
+
+    if (typeof brandVideo.webkitEnterFullscreen === "function") {
+      brandVideo.webkitEnterFullscreen();
+      return;
+    }
+
+    console.error("Fullscreen playback is not supported in this browser.");
+  };
+
+  const exitVideoFullscreen = () => {
+    if (document.fullscreenElement === brandVideo) {
+      document.exitFullscreen().catch((error) => {
+        console.error("Unable to exit fullscreen after the FastFigure Pro demo ended.", error);
+      });
+      return;
+    }
+
+    if (brandVideo.webkitDisplayingFullscreen && typeof brandVideo.webkitExitFullscreen === "function") {
+      brandVideo.webkitExitFullscreen();
     }
   };
 
-  brandVideo.addEventListener("click", togglePlayback);
+  fullscreenTrigger.addEventListener("click", enterVideoFullscreen);
   soundToggle.addEventListener("click", () => {
     brandVideo.muted = !brandVideo.muted;
     soundToggle.setAttribute("aria-pressed", String(!brandVideo.muted));
@@ -58,6 +82,7 @@ if (brandShowcase && brandPoster && brandVideo && videoPrompt && soundToggle) {
   });
 
   brandVideo.addEventListener("ended", () => {
+    exitVideoFullscreen();
     brandShowcase.classList.remove("is-playing", "needs-user-gesture");
     brandShowcase.classList.add("replay-ready");
     brandPoster.disabled = false;
