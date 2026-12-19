@@ -13,6 +13,14 @@ navLinks?.querySelectorAll("a").forEach((link) => {
   });
 });
 
+document.addEventListener("click", (event) => {
+  if (!navLinks?.classList.contains("open")) return;
+  if (navLinks.contains(event.target) || menuButton?.contains(event.target)) return;
+
+  navLinks.classList.remove("open");
+  menuButton?.setAttribute("aria-expanded", "false");
+});
+
 const brandShowcase = document.querySelector("#brand-showcase");
 const brandPoster = document.querySelector("#brand-poster");
 const brandVideo = document.querySelector("#brand-video");
