@@ -1402,7 +1402,10 @@ footer p:nth-of-type(2) { text-align: right; }
     gap: 36px;
   }
 
-  .final-cta .button { max-width: 300px; }
+  .final-cta .button {
+    align-self: center;
+    max-width: 300px;
+  }
 
   footer {
     width: calc(100% - 32px);
