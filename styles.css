@@ -1377,6 +1377,9 @@ footer p:nth-of-type(2) { text-align: right; }
     grid-template-columns: 1fr;
   }
 
+  .steps li { grid-template-columns: 1fr; }
+  .step-number { justify-self: center; }
+
   .workflow-copy { margin-bottom: 44px; }
 
   .privacy-callout {
