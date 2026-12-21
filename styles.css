@@ -397,8 +397,46 @@ h1 em, h2 em {
 .brand-showcase.is-playing .brand-poster { opacity: 0; pointer-events: none; }
 .brand-showcase.is-playing .brand-video { opacity: 1; pointer-events: none; }
 
+.brand-showcase.is-playing .brand-video:fullscreen,
+.brand-showcase.is-playing .brand-video:-webkit-full-screen {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
 .video-fullscreen-trigger {
   display: none;
+}
+
+.brand-showcase:fullscreen,
+.brand-showcase:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.brand-showcase:fullscreen .brand-video,
+.brand-showcase:-webkit-full-screen .brand-video {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.brand-showcase.is-playing:fullscreen .video-fullscreen-trigger,
+.brand-showcase.is-playing:-webkit-full-screen .video-fullscreen-trigger {
+  display: none;
+}
+
+.brand-showcase:fullscreen .video-controls,
+.brand-showcase:-webkit-full-screen .video-controls {
+  top: 24px;
+  right: 24px;
+  bottom: auto;
 }
 
 .brand-showcase.is-playing .video-fullscreen-trigger {

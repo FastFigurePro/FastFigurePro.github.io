@@ -44,32 +44,51 @@ if (brandShowcase && brandPoster && brandVideo && fullscreenTrigger && videoProm
     brandShowcase.classList.remove("needs-user-gesture", "replay-ready");
     brandShowcase.classList.add("is-playing");
     brandVideo.muted = true;
+    brandVideo.controls = false;
     soundToggle.setAttribute("aria-pressed", "false");
     soundToggle.setAttribute("aria-label", "Turn sound on");
 
     brandVideo.play().catch(showPlaybackError);
   };
 
-  const enterVideoFullscreen = () => {
-    if (document.fullscreenElement === brandVideo || brandVideo.webkitDisplayingFullscreen) return;
+  const restoreInlineVideoControls = () => {
+    brandVideo.controls = false;
+  };
 
-    if (typeof brandVideo.requestFullscreen === "function") {
-      brandVideo.requestFullscreen().catch((error) => {
+  const enterVideoFullscreen = () => {
+    if (
+      document.fullscreenElement === brandShowcase ||
+      document.fullscreenElement === brandVideo ||
+      brandVideo.webkitDisplayingFullscreen
+    ) return;
+
+    brandVideo.controls = true;
+
+    const fullscreenTarget = typeof brandShowcase.requestFullscreen === "function" ? brandShowcase : brandVideo;
+    if (typeof fullscreenTarget.requestFullscreen === "function") {
+      fullscreenTarget.requestFullscreen().catch((error) => {
+        restoreInlineVideoControls();
         console.error("Unable to open the FastFigure Pro demo in fullscreen.", error);
       });
       return;
     }
 
     if (typeof brandVideo.webkitEnterFullscreen === "function") {
-      brandVideo.webkitEnterFullscreen();
+      try {
+        brandVideo.webkitEnterFullscreen();
+      } catch (error) {
+        restoreInlineVideoControls();
+        console.error("Unable to open the FastFigure Pro demo in fullscreen.", error);
+      }
       return;
     }
 
     console.error("Fullscreen playback is not supported in this browser.");
+    restoreInlineVideoControls();
   };
 
   const exitVideoFullscreen = () => {
-    if (document.fullscreenElement === brandVideo) {
+    if (document.fullscreenElement === brandShowcase || document.fullscreenElement === brandVideo) {
       document.exitFullscreen().catch((error) => {
         console.error("Unable to exit fullscreen after the FastFigure Pro demo ended.", error);
       });
@@ -82,6 +101,12 @@ if (brandShowcase && brandPoster && brandVideo && fullscreenTrigger && videoProm
   };
 
   fullscreenTrigger.addEventListener("click", enterVideoFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement !== brandShowcase && document.fullscreenElement !== brandVideo) {
+      restoreInlineVideoControls();
+    }
+  });
+  brandVideo.addEventListener("webkitendfullscreen", restoreInlineVideoControls);
   soundToggle.addEventListener("click", () => {
     brandVideo.muted = !brandVideo.muted;
     soundToggle.setAttribute("aria-pressed", String(!brandVideo.muted));
