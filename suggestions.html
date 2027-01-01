@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suggestion Box — FastFigure Pro</title>
+  <meta name="description" content="Send feature requests, material catalog additions, trade calculator ideas, or feedback directly to fastfigurepro@gmail.com." />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0b0b;
+      --surface-2: #141414;
+      --border: #262626;
+      --text: #f8fafc;
+      --muted: #a3a3a3;
+      --body: #d4d4d4;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #14120e 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(0, 0, 0, 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 64px; gap: 14px; flex-wrap: wrap; padding: 10px 0;
+    }
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .brand-wordmark {
+      display: inline-flex; align-items: center;
+      width: 170px; height: 42px; flex: 0 0 170px; overflow: hidden;
+    }
+    .brand-wordmark img {
+      display: block; width: 100%; height: auto; object-fit: contain;
+      filter: url(#logo-transparent);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 18px;
+      font-size: 14px; font-weight: 600; flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .doc-page {
+      max-width: 780px; margin: 42px auto 64px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: clamp(24px, 4vw, 42px);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 8px;
+    }
+    .doc-page h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .doc-meta { font-size: 14.5px; color: var(--body); margin-bottom: 24px; }
+    .direct-email-card {
+      background: #000000; border: 1px solid var(--border); border-left: 3px solid var(--amber);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .direct-email-card .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .direct-email-card .addr { font-size: 17px; font-weight: 800; color: var(--amber); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block; font-size: 13px; font-weight: 700; color: var(--text);
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; background: #000000; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-size: 16px; font-family: inherit;
+      outline: none; transition: border-color 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--amber);
+    }
+    .field textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
+    .btn-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px; margin-top: 8px;
+    }
+    .btn-row .btn {
+      width: 100%; min-height: 52px; padding: 8px 6px;
+      font-size: 14px; line-height: 1.2; overflow-wrap: anywhere;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-size: 15px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; font-family: inherit;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--amber); color: #000000; }
+    .btn-primary:hover { background: var(--amber-bright); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: rgba(245, 158, 11, 0.55); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 9px; }
+    .status-msg {
+      margin-top: 14px; font-size: 13.5px; color: var(--amber-bright); min-height: 20px;
+      font-weight: 600;
+    }
+    .tips {
+      margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .tips h2 { font-size: 16px; color: var(--amber); margin-bottom: 10px; }
+    .tips ul { padding-left: 20px; }
+    .tips li { font-size: 14px; color: var(--body); margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 40px;
+      color: var(--muted); font-size: 13px;
+    }
+    .foot-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { color: var(--muted); }
+    .foot-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+    <filter id="logo-transparent" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0.2126 0.7152 0.0722 0 0" />
+      <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-0.2" /></feComponentTransfer>
+    </filter>
+  </svg>
+  <header>
+    <div class="container nav">
+      <a class="brand-wordmark" href="./index.html" aria-label="FastFigure Pro home">
+        <img src="./fastfigure-preview.jpg" alt="FastFigure Pro" />
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./walkthrough.html">Walkthrough</a>
+        <a href="./suggestions.html" class="active">Suggestion Box</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="doc-page">
+      <div class="eyebrow">Direct to the Builder</div>
+      <h1>FastFigure Pro Suggestion Box</h1>
+      <p class="doc-meta">
+        FastFigure Pro has been built and shaped by real job-site feedback. Tell us what material, trade, calculator, or workflow would save you time in the field. We're building a community here. Every good suggestion helps us all. Keep the ideas coming!
+      </p>
+
+      <div class="direct-email-card">
+        <div>
+          <div class="lbl">Direct Email</div>
+          <a class="addr" href="mailto:fastfigurepro@gmail.com">fastfigurepro@gmail.com</a>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-email">Copy Email</button>
+      </div>
+
+      <form id="suggestion-form">
+        <div class="field">
+          <label for="topic">Category</label>
+          <select id="topic" name="topic">
+            <option value="Feature Suggestion">Feature Suggestion</option>
+            <option value="Material or Trade Catalog Request">Material or Trade Catalog Request</option>
+            <option value="Trade Calculator Idea">Trade Calculator Idea</option>
+            <option value="Bug Report / Issue">Bug Report / Issue</option>
+            <option value="General Feedback">General Feedback</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label for="user-name">Your Name (optional)</label>
+            <input type="text" id="user-name" name="name" placeholder="e.g., Mike" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="user-trade">Your Trade (optional)</label>
+            <input type="text" id="user-trade" name="trade" placeholder="e.g., Carpentry, Electrical, Remodeling" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="suggestion-text">Your Suggestion or Request</label>
+          <textarea id="suggestion-text" name="message" required placeholder="Tell us what you'd like to see added or improved in FastFigure Pro..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-copy-msg">Copy Formatted Message</button>
+          <button type="submit" class="btn btn-primary">Send to fastfigurepro@gmail.com</button>
+        </div>
+        <div class="status-msg" id="status-msg" aria-live="polite"></div>
+      </form>
+
+      <div class="tips">
+        <h2>Helpful Things to Include</h2>
+        <ul>
+          <li><strong>New Materials or SKUs:</strong> Tell us the exact product name, typical unit (sq ft, linear ft, bundle, sheet, box), and what trade uses it.</li>
+          <li><strong>Workflow Shortcuts:</strong> Describe the step that slowed you down on the job site and how you wish it worked.</li>
+          <li><strong>Bug Reports:</strong> Mention your device (iPhone, iPad, or Android) and which screen you were on.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>&copy; 2026 Jerrett Shephard &bull; FastFigure Pro. All rights reserved.</div>
+      <div class="foot-links">
+        <a href="./index.html">Home</a>
+        <a href="./walkthrough.html">Walkthrough</a>
+        <a href="./suggestions.html">Suggestion Box</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var EMAIL = 'fastfigurepro@gmail.com';
+      var form = document.getElementById('suggestion-form');
+      var statusEl = document.getElementById('status-msg');
+      var copyEmailBtn = document.getElementById('btn-copy-email');
+      var copyMsgBtn = document.getElementById('btn-copy-msg');
+
+      function buildPayload() {
+        var topic = document.getElementById('topic').value || 'Feature Suggestion';
+        var name = (document.getElementById('user-name').value || '').trim();
+        var trade = (document.getElementById('user-trade').value || '').trim();
+        var msg = (document.getElementById('suggestion-text').value || '').trim();
+        var subject = '[FastFigure Pro] ' + topic;
+        var lines = [
+          'Category: ' + topic
+        ];
+        if (name) lines.push('Name: ' + name);
+        if (trade) lines.push('Trade: ' + trade);
+        lines.push('');
+        lines.push(msg || '(Enter your suggestion here)');
+        return { subject: subject, body: lines.join('\n') };
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var payload = buildPayload();
+        var mailtoUrl = 'mailto:' + EMAIL +
+          '?subject=' + encodeURIComponent(payload.subject) +
+          '&body=' + encodeURIComponent(payload.body);
+        statusEl.textContent = 'Opening your email app addressed to ' + EMAIL + '...';
+        window.location.href = mailtoUrl;
+      });
+
+      copyEmailBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(function () {
+            copyEmailBtn.textContent = 'Copied!';
+            setTimeout(function () { copyEmailBtn.textContent = 'Copy Email'; }, 2000);
+          });
+        }
+      });
+
+      copyMsgBtn.addEventListener('click', function () {
+        var payload = buildPayload();
+        var fullText = 'To: ' + EMAIL + '\nSubject: ' + payload.subject + '\n\n' + payload.body;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(function () {
+            statusEl.textContent = 'Copied! Paste it into any email to ' + EMAIL + '.';
+          });
+        } else {
+          statusEl.textContent = 'Email us directly at ' + EMAIL + '.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
