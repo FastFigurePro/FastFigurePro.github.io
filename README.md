@@ -1,14 +1,22 @@
-# FastFigure Pro — Official App Website (GitHub Pages)
+# FastFigure Pro — Official Website
 
-This folder contains the ready-to-publish website, **Privacy Policy**, and **Support** pages required for **Apple App Store** and **Google Play** submission.
+Static website for the FastFigure Pro contractor estimating app, hosted with GitHub Pages.
 
-## Publish Free on GitHub Pages in 60 Seconds
-1. Create a new **Public** repository on GitHub (for example: `fastfigure-pro`).
-2. Click **Add file → Upload files**, drag ALL files from inside this folder into the upload box, and click **Commit changes**.
-3. Go to your repository's **Settings → Pages**:
-   - Under **Build and deployment → Source**, choose **Deploy from a branch**.
-   - Select **main** and **/ (root)**, then click **Save**.
-4. Wait ~60 seconds and your live URLs will be ready to paste into App Store Connect & Google Play Console:
-   - **Marketing / App Website URL:** `https://<your-github-username>.github.io/<repo-name>/`
-   - **Privacy Policy URL:** `https://<your-github-username>.github.io/<repo-name>/privacy.html`
-   - **Support URL:** `https://<your-github-username>.github.io/<repo-name>/support.html`
+## Pages and assets
+
+- `index.html` — App overview and feature highlights
+- `walkthrough.html` — Complete 15-chapter app walkthrough
+- `suggestions.html` — Feature and trade suggestion form
+- `support.html` — App support and quick tips
+- `privacy.html` — Privacy policy
+- `assets/fastfigure-demo.mp4` — Latest app demo video
+
+## Publish with GitHub Pages
+
+In the repository settings, enable **Pages** with **Deploy from a branch**, select the publishing branch, and choose the repository root (`/`). The published pages will be available at:
+
+- Home: `https://<your-github-username>.github.io/<repo-name>/`
+- Walkthrough: `https://<your-github-username>.github.io/<repo-name>/walkthrough.html`
+- Suggestions: `https://<your-github-username>.github.io/<repo-name>/suggestions.html`
+- Support: `https://<your-github-username>.github.io/<repo-name>/support.html`
+- Privacy: `https://<your-github-username>.github.io/<repo-name>/privacy.html`

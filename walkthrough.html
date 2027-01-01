@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Walkthrough — FastFigure Pro</title>
+  <meta name="description" content="Complete 15-chapter step-by-step walkthrough for FastFigure Pro: offline setup, voice estimating, 5,280+ materials, 16 trade calculators, 2D sketch, Good/Better/Best, payments, contracts, and P&L math." />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0b0b;
+      --surface-2: #141414;
+      --border: #262626;
+      --text: #f8fafc;
+      --muted: #a3a3a3;
+      --body: #d4d4d4;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #14120e 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(0, 0, 0, 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 64px; gap: 14px; flex-wrap: wrap; padding: 10px 0;
+    }
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .brand-wordmark {
+      display: inline-flex; align-items: center;
+      width: 170px; height: 42px; flex: 0 0 170px; overflow: hidden;
+    }
+    .brand-wordmark img {
+      display: block; width: 100%; height: auto; object-fit: contain;
+      filter: url(#logo-transparent);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 18px;
+      font-size: 14px; font-weight: 600; flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .guide-wrap { max-width: 880px; margin: 40px auto 64px; }
+    .guide-hero {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: clamp(22px, 4vw, 38px); margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 8px;
+    }
+    .guide-hero h1 {
+      font-size: clamp(26px, 4vw, 36px); line-height: 1.18; font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 10px;
+    }
+    .guide-hero p { font-size: 15px; color: var(--body); }
+    .toc-box {
+      background: #000000; border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 26px;
+    }
+    .toc-title {
+      font-size: 14px; font-weight: 800; color: var(--amber);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
+    }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .toc-grid a {
+      display: block; padding: 10px 12px; border-radius: 10px;
+      background: #000000; color: #f59e0b; border: 1px solid #262626;
+      font-size: 13px; font-weight: 700; transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-grid a:hover {
+      background: #171717; border-color: #f59e0b; color: #fbbf24; text-decoration: none;
+    }
+    .chapter {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: clamp(20px, 3vw, 28px); margin-bottom: 18px;
+      scroll-margin-top: 84px;
+    }
+    .chapter-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px;
+    }
+    .chapter h2 {
+      font-size: 19px; font-weight: 800; color: var(--amber); letter-spacing: -0.01em;
+    }
+    .top-link { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .top-link:hover { color: var(--amber); text-decoration: none; }
+    .chapter p { font-size: 14.5px; color: var(--body); margin-bottom: 12px; }
+    .chapter ol, .chapter ul { padding-left: 20px; }
+    .chapter li { font-size: 14.5px; color: var(--body); margin-bottom: 10px; }
+    .chapter li:last-child { margin-bottom: 0; }
+    .chapter strong { color: var(--text); }
+    .formula-box {
+      background: #000000; border: 1px solid var(--border); border-left: 3px solid var(--amber);
+      border-radius: 10px; padding: 12px 14px; margin: 12px 0 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px; color: var(--amber-bright); overflow-x: auto;
+    }
+    code {
+      background: #171717; border: 1px solid #262626; border-radius: 5px;
+      padding: 1px 6px; font-size: 13px; color: var(--amber-bright);
+    }
+    .bottom-bar {
+      margin-top: 28px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-size: 14.5px; font-weight: 700;
+      border: 1px solid transparent; transition: transform 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--amber); color: #000000; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 40px;
+      color: var(--muted); font-size: 13px;
+    }
+    .foot-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { color: var(--muted); }
+    .foot-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+    <filter id="logo-transparent" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0.2126 0.7152 0.0722 0 0" />
+      <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-0.2" /></feComponentTransfer>
+    </filter>
+  </svg>
+  <header>
+    <div class="container nav">
+      <a class="brand-wordmark" href="./index.html" aria-label="FastFigure Pro home">
+        <img src="./fastfigure-preview.jpg" alt="FastFigure Pro" />
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./walkthrough.html" class="active">Walkthrough</a>
+        <a href="./suggestions.html">Suggestion Box</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="guide-wrap" id="top">
+      <section class="guide-hero">
+        <div class="eyebrow">Official Instruction Manual</div>
+        <h1>FastFigure Pro &mdash; Complete Step-by-Step Walkthrough</h1>
+        <p>Up-to-date guide covering every workflow, shortcut, and math formula in the app—from your 60-second business setup to signed contracts, crew time-tracking, and Profit &amp; Loss reports. Tap any chapter below to jump straight there.</p>
+      </section>
+
+      <nav class="toc-box" aria-label="Walkthrough Table of Contents">
+        <div class="toc-title">Table of Contents</div>
+        <div class="toc-grid">
+          <a href="#man-privacy">1. Offline &amp; Backups</a>
+          <a href="#man-setup">2. 60-Sec Setup</a>
+          <a href="#man-prompts">3. Build a Quote</a>
+          <a href="#man-details">4. Customers &amp; Subs</a>
+          <a href="#man-materials">5. Materials &amp; Orders</a>
+          <a href="#man-labor">6. Labor &amp; Calc</a>
+          <a href="#man-pricing">7. Markup &amp; Tax</a>
+          <a href="#man-photos">8. Photos &amp; Mark Up</a>
+          <a href="#man-blueprint">9. Blueprint &amp; 2D</a>
+          <a href="#man-proposals">10. Tiers &amp; Client View</a>
+          <a href="#man-payments">11. Payments &amp; BTC QR</a>
+          <a href="#man-contracts">12. Docs &amp; Signing</a>
+          <a href="#man-clock">13. Clock-In &amp; Field</a>
+          <a href="#man-exports">14. Receipts, Returns &amp; P&amp;L</a>
+          <a href="#man-hybrid-ai">15. Hybrid Offline + AI</a>
+        </div>
+      </nav>
+
+      <section id="man-privacy" class="chapter">
+        <div class="chapter-head">
+          <h2>1. How Data, Offline Storage &amp; Light/Dark Mode Work</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <p>FastFigure Pro has <strong>zero accounts, zero logins, and zero cloud servers</strong>. Every estimate, customer, photo, receipt, and PDF stays strictly on your device under <strong>Internal Device Storage</strong>.</p>
+        <ol>
+          <li><strong>Light &amp; Dark Mode:</strong> Automatically matches your phone&rsquo;s system appearance (true-black &amp; amber in Dark Mode, pure white in Light Mode). Splash audio respects your iPhone&rsquo;s physical Silent switch.</li>
+          <li><strong>Smart Input Formatting:</strong> Phone numbers auto-format to <strong>(xxx) xxx-xxxx</strong>, customer/business names and addresses auto-capitalize after every space, dates display as <strong>MM-DD-YYYY</strong>, and dollar fields auto-format cents-first (typing <code>123456</code> records <strong>$1,234.56</strong>).</li>
+          <li><strong>Clean Workspace Navigation:</strong> Swipe right from the left edge on any sub-screen or popup to slide back smoothly. Moving two or more screens away from Workspace automatically collapses open Workspace cards when you return.</li>
+          <li><strong>Back Up &amp; Restore:</strong> Open <strong>Menu &rarr; Saved Jobs</strong>, scroll to <strong>Backup &amp; Restore</strong>, and tap <strong>Download Full Backup (.json)</strong> or <strong>Restore from Backup (.json)</strong>. Deleting any item anywhere prompts a single confirmation first.</li>
+        </ol>
+      </section>
+
+      <section id="man-setup" class="chapter">
+        <div class="chapter-head">
+          <h2>2. How to Set Up Your Business in 60 Seconds</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li>Open <strong>Settings</strong> from the bottom bar (or tap <strong>Launch Quick Setup</strong>).</li>
+          <li><strong>Business Details &amp; Logo:</strong> Enter your company name, 2-line Business Address, phone, email, and license/insurance info, then tap the full-width <strong>Upload Logo (PNG / JPG / PDF)</strong> button. Every Estimate, Invoice, Contract, Warranty, and Lien Waiver stamps this automatically.</li>
+          <li><strong>State Codes &amp; Local Rates:</strong> Pick your state to load 2026 local labor benchmarks, sales tax rules, and 50-state residential &amp; commercial building codes.</li>
+          <li><strong>Custom PDF Layouts:</strong> Upload your own Estimate, Invoice, or Contract PDF and tap <strong>Test Fill</strong> to inspect an instant inline filled preview.</li>
+          <li><strong>Payment Schedule &amp; Payment Options:</strong> Pick your default deposit split (<em>100% / 50%</em>, <em>50 / 50</em>, <em>100% Upfront</em>, <em>Pay On Completion</em>, or custom %) and save your Stripe/Square link, Venmo, Zelle, PayPal, Cash App, or offline <strong>Bitcoin (BTC) QR</strong>.</li>
+          <li><strong>Optional Expense Prompt:</strong> Defaults <strong>On</strong>&mdash;asks if all receipts are logged when a job is Paid in Full so P&amp;L math stays accurate. Selecting either automatic override flips the Settings badge to <strong>Off</strong>.</li>
+          <li><strong>Quick Text &amp; AI Smart Prompts:</strong> Customize 1-tap Estimate/Invoice SMS templates, or optionally add your own API key under <strong>AI Smart Prompts, Translation &amp; Vision</strong>.</li>
+        </ol>
+      </section>
+
+      <section id="man-prompts" class="chapter">
+        <div class="chapter-head">
+          <h2>3. How to Build &amp; Edit a Quote with the Prompt</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <div class="formula-box">[Action] + [Size or Qty] + [Material / Trade] + [Floor / Special Conditions]</div>
+        <ol>
+          <li><strong>Type or Dictate:</strong> Tap the <strong>Microphone</strong> (or toggle <strong>BT Auto</strong> for Bluetooth headsets) and describe the job naturally&mdash;for example: <em>&ldquo;New siding. Vinyl. Double 4.5 Dutch lap. 12x8. 25x16. 12x8. 9x8. No demo. J-channel around 4 windows and 2 doors&rdquo;</em> or <em>&ldquo;200amp service&rdquo;</em>.</li>
+          <li><strong>Context-Aware Parsing:</strong> Saying <em>&ldquo;J-channel / trim / flashing / caulk around 4 windows and 2 doors&rdquo;</em> adds only the trim&mdash;never phantom windows or doors. In exterior contexts, mentioning a door automatically selects an exterior door.</li>
+          <li><strong>Tap Build My Quote:</strong> Populates paired materials and labor across <strong>5,280+ catalog items</strong> and <strong>883 labor trades</strong>. Single hardware lookups (like <em>&ldquo;2 rolls aluminum coil&rdquo;</em>) add just that material 1:1.</li>
+          <li><strong>Follow-Up Removals &amp; Edits:</strong> On an existing estimate, run follow-up commands like <em>&ldquo;no underlayment&rdquo;</em>, <em>&ldquo;skip housewrap&rdquo;</em>, <em>&ldquo;no underlayment, no tape&rdquo;</em>, <em>&ldquo;remove toilet&rdquo;</em>, <em>&ldquo;double the drywall&rdquo;</em>, or <em>&ldquo;set waste to 15%&rdquo;</em> to update or delete matching lines immediately.</li>
+        </ol>
+      </section>
+
+      <section id="man-details" class="chapter">
+        <div class="chapter-head">
+          <h2>4. How to Fill Job Details, Repeat Customers &amp; Subcontractors</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li><strong>Enter Job Info:</strong> Expand <strong>Job Details &amp; Notes</strong> to enter Job Description, Customer Name, Phone (auto-formatted), Email, Street Address, Date (<strong>MM-DD-YYYY</strong>), and Notes.</li>
+          <li><strong>Save &amp; Padlock Confirmation:</strong> Tap <strong>Save Job</strong>; a padlock icon appears in the header once the job is saved on-device.</li>
+          <li><strong>Auto-Fill Repeat Customers:</strong> Saved clients automatically appear in <strong>Menu &rarr; Customers</strong>. Next time you type their name on a new job, tap the suggestion to auto-fill their phone, email, and address.</li>
+          <li><strong>Save Subcontractors &amp; Request Bids:</strong> Scroll below Customers to <strong>Subcontractors &amp; Vendors</strong> to save your go-to subs locally, then tap <strong>Request Bid</strong> on any sub to copy/share a pre-filled bid text from your active job.</li>
+        </ol>
+      </section>
+
+      <section id="man-materials" class="chapter">
+        <div class="chapter-head">
+          <h2>5. How to Edit Materials, Search Categories &amp; Create Supply Lists</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li><strong>Quick Quantity Adjustments:</strong> Use the inline <code>-</code> / <code>+</code> steppers on any material row, or tap a row to edit its description, unit, or price.</li>
+          <li><strong>Expanded Siding, Soffit &amp; Trade Catalog:</strong> Search by product name, exact profile (<em>Double 4&quot;, 4.5&quot; Dutch Lap, Double 5&quot;, 5.5&quot; Dutch Lap, Double 6&quot;, Triple 3&quot;, Single 6.5&quot;/7&quot;, Triple 3-1/3&quot; &amp; Quad 4&quot; soffit, Hidden-Vent soffit, 5/8&quot;/3/4&quot;/1&quot; J-channel</em>), trade slang (<em>PT, OSB, romex, LVP, GFI, pex</em>), or category name directly in the search bar.</li>
+          <li><strong>Lock Custom Prices:</strong> Open <strong>Menu &rarr; Materials Catalog</strong> and tap the padlock icon on any item to lock your local supplier price.</li>
+          <li><strong>Create a Supply Run / Order List:</strong> Tap <strong>Order List</strong> inside Materials to strip out prices and labor, switch between <strong>By Trade</strong> and <strong>By Store (HD / Lowe&rsquo;s / SW)</strong>, check items off as you load, or Copy / Text / Print.</li>
+        </ol>
+      </section>
+
+      <section id="man-labor" class="chapter">
+        <div class="chapter-head">
+          <h2>6. How to Tune Labor Rates &amp; Use the Trade Calculator</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li><strong>Dial Market Rates:</strong> Drag the <strong>Market Rate Slider</strong> (Low / Avg / High) to scale all 883 trade labor rates at once, or adjust hours/units inline with <code>-</code> / <code>+</code>.</li>
+          <li><strong>Apply Story Multipliers:</strong> Toggle 2nd-story (+10%) or 3rd-story (+20%) directly on any labor row (or dictate <em>&ldquo;2nd floor&rdquo;</em> in the prompt).</li>
+          <li><strong>Add Extra Trades:</strong> Tap <strong>Add Labor</strong>, search by trade or shorthand, select multiple trades, and tap <strong>Done (N)</strong>.</li>
+          <li><strong>Field Math in Trade Calculator:</strong> Open <strong>Menu &rarr; Trade Calculator</strong> for 16 offline calculators covering unit conversions, stair stringers, rafters/pitch, concrete yards, drywall/paint coverage, and squareness diagonals.</li>
+        </ol>
+      </section>
+
+      <section id="man-pricing" class="chapter">
+        <div class="chapter-head">
+          <h2>7. How to Configure Markup, O&amp;P, Sales Tax &amp; NY Form ST-124</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li>Tap the <strong>Markup, Overhead &amp; Tax</strong> bar in the Workspace to open the pricing popup.</li>
+          <li>Set <strong>Materials Markup %</strong>, <strong>Overhead &amp; Profit (O&amp;P) %</strong>, and optional flat <strong>Service Call Fee</strong>.</li>
+          <li>Choose your <strong>Sales Tax Mode</strong>: <em>Materials + Labor</em>, <em>Materials Only</em> (Capital Improvement / NY Form ST-124 labor-exempt), or <em>Tax-Exempt</em>.</li>
+          <li>All totals across Workspace, Customer View, and Good / Better / Best use the exact same calculation engine so numbers always match to the penny.</li>
+        </ol>
+      </section>
+
+      <section id="man-photos" class="chapter">
+        <div class="chapter-head">
+          <h2>8. How to Capture, Rename, Mark Up &amp; Export Job Site Photos</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li><strong>Capture, Upload &amp; Export:</strong> Tap full-width <strong>Take Photo</strong>, or use the 2-column <strong>Upload Photo</strong> and <strong>Export Photos</strong> row below it. Every photo auto-saves on-device immediately.</li>
+          <li><strong>Auto-Captured Property Aerials &amp; Zoom Save:</strong> Entering a street address in Job Details automatically saves a close-up Google Earth Satellite photo and Street View. Pinch-zoom or pan either image in fullscreen&mdash;closing the viewer automatically saves that exact zoomed framing back onto the photo.</li>
+          <li><strong>Fullscreen Controls &amp; Inline Rename:</strong> Tap any photo to open fullscreen (pinch to zoom, pan, double-tap to reset), tap the photo name at the top to rename it inline, set its stage (<em>Before / During / After / General</em>), tap <strong>Mark Up</strong> to draw callouts, or use the top-right <strong>Print</strong>, <strong>Share</strong>, and <strong>Delete</strong> icons.</li>
+        </ol>
+      </section>
+
+      <section id="man-blueprint" class="chapter">
+        <div class="chapter-head">
+          <h2>9. How to Use Blueprint Takeoff &amp; Quick 2D Sketch Mode</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li><strong>From a Floor Plan (Image or PDF):</strong> Tap <strong>Add Floor Plan/Blueprint</strong> in Job Site Photos to scan offline, then open Takeoff. Tap <strong>Scale</strong>, tap two ends of a known wall, enter its length in feet, then pin corners, doors, windows, and fixtures.</li>
+          <li><strong>Quick 2D Sketch (No Plan Needed):</strong> Inside Takeoff, tap <strong>2D Sketch</strong>, pick a grid scale (1, 2, 4, or 5 ft per square), tap corners to outline a room, deck, roof, or fence with live wall lengths, tap <strong>Close Shape</strong>, and tap <strong>Push to Takeoff &amp; Quote</strong>.</li>
+          <li><strong>Apply to Quote:</strong> Review the calculated material quantities and tap <strong>Apply to Quote</strong> to add or reconcile them without duplicates.</li>
+        </ol>
+      </section>
+
+      <section id="man-proposals" class="chapter">
+        <div class="chapter-head">
+          <h2>10. How to Present Good / Better / Best &amp; Customer View</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li><strong>Honest Real-SKU Upgrades:</strong> Open <strong>Good / Better / Best</strong> to compare genuine catalog upgrades (e.g., standard 200A panel &rarr; copper-bus panel, Low-E vinyl window &rarr; impact or fiberglass window, ProMar &rarr; Emerald paint). Fasteners, lumber, and fees stay unchanged with zero fake &ldquo;Premium&rdquo; markups. If an item only has one catalog upgrade, Best honestly displays <em>Same as Better</em>.</li>
+          <li><strong>Optional Add-Ons &amp; PDF Tiers:</strong> Check any optional add-ons (Permit Filing, Debris Haul-Away, Extended Warranty) and toggle <strong>Include 3-Tier Proposal on Estimate PDF</strong> if you want all three options printed.</li>
+          <li><strong>Hand Phone to Homeowner (Customer View):</strong> Tap <strong>Customer</strong> in the bottom bar (or at the bottom of <strong>Documents</strong>, below Closeouts) to show the <strong>Customer&rsquo;s Full Name</strong>, <strong>Job Description</strong>, scope, total, deposit, Good / Better / Best selector, and payment QR&mdash;with all internal costs hidden.</li>
+        </ol>
+      </section>
+
+      <section id="man-payments" class="chapter">
+        <div class="chapter-head">
+          <h2>11. How to Log Payments, Use Bitcoin QR &amp; Pass Through Card Fees</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li>Tap the <strong>Payment Ledger</strong> bar in the Workspace to record deposits or progress draws (Check, Cash, Card, Zelle/Venmo, ACH/Wire, or <strong>Bitcoin (BTC)</strong>). Logged payments auto-subtract from your Invoice Balance Due and stamp <strong>PAID IN FULL</strong> at $0.</li>
+          <li><strong>Show Scan-to-Pay / Bitcoin QR:</strong> Once configured in Settings, scannable offline QR codes for your payment link and Bitcoin address appear inside Payment Ledger, Customer View, Estimate PDF, and Invoice PDF.</li>
+          <li><strong>Card Processing Pass-Through:</strong> Toggle <strong>Add 3% Card Processing Pass-Through</strong> inside the Payment Ledger when a client pays by card (customize the % in Settings).</li>
+        </ol>
+      </section>
+
+      <section id="man-contracts" class="chapter">
+        <div class="chapter-head">
+          <h2>12. How to Send Estimates, Invoices, Contracts &amp; Email Signing</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li><strong>Estimate, Invoice &amp; Contract Switcher:</strong> Open <strong>Documents</strong> and switch smoothly between <strong>Estimate</strong>, <strong>Invoice</strong>, and <strong>Contract</strong> in a locked preview window. Tap the sheet for fullscreen pinch-to-zoom, tap <strong>Edit</strong> for quick wording tweaks, or tap <strong>Print / Share</strong>.</li>
+          <li><strong>In-Person Finger Signing:</strong> Open <strong>Documents &rarr; Contract &amp; Change Orders</strong>, hand your phone to the client to sign on screen, and lock the signed record.</li>
+          <li><strong>Offline Email-Signable Contract:</strong> Tap <strong>Email to Sign</strong> to download a standalone <code>Signable_Contract_*.html</code> file and attach it to your email. When your customer returns their signed file or <code>FFSIGNED:</code> code, tap amber <strong>Import Signed</strong> to lock it in FastFigure Pro.</li>
+          <li><strong>Closeout PDFs:</strong> Under <strong>Documents &rarr; Closeouts</strong>, generate printable <strong>Workmanship Warranty Certificates</strong> (1&ndash;5 years) and <strong>Conditional / Unconditional Lien Waivers</strong>.</li>
+        </ol>
+      </section>
+
+      <section id="man-clock" class="chapter">
+        <div class="chapter-head">
+          <h2>13. How to Track Crew Hours, Schedule Jobs, Mileage &amp; Rentals</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li>Tap <strong>Clock-in</strong> in the bottom dock to open Field Operations.</li>
+          <li><strong>Clock-In &amp; Manual Shifts:</strong> Tap <strong>Clock In</strong> to start a live on-device timer (stays accurate even if you close the app), or use the <strong>Hours / Minutes</strong> dropdowns under <em>Add Hours Manually</em> to log past shifts. Tap <strong>Sync Hrs to Costing</strong> to push total hours into Job Costing, or tap the trash-can icon to delete a shift.</li>
+          <li><strong>Schedule &amp; Recurring Plans:</strong> Set Start Date, Time, Duration, and Crew Lead, then tap <strong>Export Local Calendar Invite (.ics)</strong> to add it to Apple Calendar, Google Calendar, or Outlook with zero cloud sync.</li>
+          <li><strong>Mileage &amp; Equipment Rentals:</strong> Log round-trip miles (defaults to $0.70/mi) and equipment rental days, then tap <strong>Log to Job Costing</strong> to include them in your actual job cost.</li>
+        </ol>
+      </section>
+
+      <section id="man-exports" class="chapter">
+        <div class="chapter-head">
+          <h2>14. Receipts, Returns, Profit &amp; Loss (P&amp;L) Math &amp; Exports</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ol>
+          <li><strong>Upload &amp; Save Receipts:</strong> Tap <strong>Job Cost and Receipts</strong>, then tap amber <strong>Upload Receipt</strong>. The receipt opens in a centered preview so you can read numbers clearly while typing. Enter <strong>Store / Vendor</strong> and <strong>Receipt Amount</strong>, then tap <strong>Add Receipt / Expense</strong>. Tap any logged receipt&rsquo;s thumbnail for pinch-zoom fullscreen with <strong>Print</strong> and <strong>Share</strong>.</li>
+          <li><strong>Logging Returns &amp; the Green &ldquo;$&rdquo; Badge:</strong> Tap the body (store name/details) of any logged receipt to open the <strong>Returns</strong> popup. Enter a return amount and tap <strong>Add Return</strong>&mdash;FastFigure Pro automatically subtracts it from the original receipt total, displays the adjusted total on the receipt row, and places a small green <strong>$</strong> beside the store name.</li>
+          <li><strong>How Profit &amp; Loss (P&amp;L) Math Works:</strong>
+            <div class="formula-box">Actual Spend = Crew Labor Spend (Hours &times; Rate) + Adjusted Receipt Totals (after returns)<br/>Net Profit = Quoted Total &minus; Actual Spend<br/>Realized Margin % = (Net Profit &divide; Quoted Total) &times; 100</div>
+          </li>
+          <li><strong>Paid-in-Full Optional Expense Prompt:</strong> When a job reaches <strong>Paid in Full</strong>, FastFigure Pro asks whether every receipt has been added. Tap <strong>Yes</strong> to calculate P&amp;L strictly from logged receipts, or tap <strong>No</strong> to automatically record your estimated material cost as an actual expense so P&amp;L stays accurate. Override anytime in <strong>Settings &rarr; Optional Expense Prompt</strong>.</li>
+          <li><strong>Saved Jobs, Follow-Ups &amp; QuickBooks CSV:</strong> Open <strong>Menu &rarr; Saved Jobs</strong> to search by client, job, address, or date, or toggle <strong>Needs Follow-Up</strong>. Tap <strong>P&amp;L Report</strong> for multi-job profit totals, or scroll to <strong>Backup &amp; Restore</strong> to tap <strong>Export QuickBooks CSV</strong>.</li>
+        </ol>
+      </section>
+
+      <section id="man-hybrid-ai" class="chapter">
+        <div class="chapter-head">
+          <h2>15. How Hybrid Offline + AI Smart Prompts &amp; Translation Work</h2>
+          <a class="top-link" href="#top">&uarr; Contents</a>
+        </div>
+        <ul>
+          <li><strong>100% Local Pricing:</strong> Optionally connect your own Gemini, OpenAI, Claude, or Grok key in <strong>Settings &rarr; AI Smart Prompts, Translation &amp; Vision</strong>. AI cleans up rambling voice dictation, fixes typos, and translates any language&mdash;while every dollar still comes strictly from your local catalog &amp; labor table.</li>
+          <li><strong>Automatic Offline Fallback:</strong> No key or no cell service? <strong>Build My Quote</strong> runs instantly on-device with zero interruption.</li>
+          <li><strong>Privacy First:</strong> Only the prompt text is sent when enabled; zero customer accounts or cloud servers are ever created.</li>
+        </ul>
+      </section>
+
+      <div class="bottom-bar">
+        <div>
+          <strong style="display:block; font-size:16px; margin-bottom:2px;">Have a question or feature idea?</strong>
+          <span style="font-size:13.5px; color:var(--muted);">Send suggestions directly to <a href="mailto:fastfigurepro@gmail.com">fastfigurepro@gmail.com</a>.</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="./suggestions.html">Open Suggestion Box</a>
+          <a class="btn btn-secondary" href="./index.html">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>&copy; 2026 Jerrett Shephard &bull; FastFigure Pro. All rights reserved.</div>
+      <div class="foot-links">
+        <a href="./index.html">Home</a>
+        <a href="./walkthrough.html">Walkthrough</a>
+        <a href="./suggestions.html">Suggestion Box</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
